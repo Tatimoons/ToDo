@@ -38,6 +38,15 @@ export class NewTask {
         this.taskService.createTask(requestBody)
             .pipe(finalize(() => this.isCreatingTask.set(false)))
             .subscribe({
+                next: () => {
+                    if (this.draftTitle() === title) {
+                        this.draftTitle.set('')
+                    }
+
+                    if (this.draftDescription() === description) {
+                        this.draftDescription.set('')
+                    }
+                },
                 error: () => this.statusMessage.set('Не удалось создать задачу')
             });
     }
