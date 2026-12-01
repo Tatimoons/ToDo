@@ -1,10 +1,13 @@
 import {Component, inject, signal} from '@angular/core';
 import {TaskService} from '../../service/task.service';
 import {Task} from '../../model/task.model';
+import {Button} from '../../shared/ui/button/button';
 
 @Component({
   selector: 'app-tasks',
-  imports: [],
+    imports: [
+        Button
+    ],
   templateUrl: './tasks.html',
   styleUrl: './tasks.scss',
 })

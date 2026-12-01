@@ -4,11 +4,13 @@ import {TaskCreateRequest} from '../../model/task.model';
 import {finalize} from 'rxjs';
 import {TextField} from '../../shared/ui/text-field/text-field';
 import {TextFieldMode} from '../../shared/ui/text-field/text-field-mode';
+import {Button} from '../../shared/ui/button/button';
 
 @Component({
     selector: 'app-new-task',
     imports: [
-        TextField
+        TextField,
+        Button
     ],
     templateUrl: './new-task.html',
     styleUrl: './new-task.scss',

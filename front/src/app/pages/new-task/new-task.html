@@ -14,8 +14,8 @@
     ></app-text-field>
 
     <button
+        app-button
         type="button"
-        class="task-button primary-button"
         [disabled]="isCreatingTask()"
         (click)="createTask(draftTitle(), draftDescription())">
         {{ isCreatingTask() ? 'Задача создается' : 'Создать задачу' }}
