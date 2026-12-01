@@ -3,16 +3,15 @@
 
     <span>Название задачи</span>
     <app-text-field
+        [mode]="TextFieldMode.SingleLine"
         [(value)]="draftTitle"
     ></app-text-field>
 
-    <label class="new-task-label">
-        Описание задачи:
-        <textarea
-            #descriptionInput
-            (input)="draftDescription.set(descriptionInput.value)"
-        ></textarea>
-    </label>
+    <span>Описание задачи:</span>
+    <app-text-field
+        [mode]="TextFieldMode.MultiLine"
+        [(value)]="draftDescription"
+    ></app-text-field>
 
     <button
         type="button"

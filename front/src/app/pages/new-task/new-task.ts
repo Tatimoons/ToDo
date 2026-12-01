@@ -3,6 +3,7 @@ import {TaskService} from '../../service/task.service';
 import {TaskCreateRequest} from '../../model/task.model';
 import {finalize} from 'rxjs';
 import {TextField} from '../../shared/ui/text-field/text-field';
+import {TextFieldMode} from '../../shared/ui/text-field/text-field-mode';
 
 @Component({
     selector: 'app-new-task',
@@ -38,4 +39,6 @@ export class NewTask {
                 error: () => this.statusMessage.set('Не удалось создать задачу')
             });
     }
+
+    protected readonly TextFieldMode = TextFieldMode;
 }
