@@ -2,6 +2,7 @@ import {Component} from '@angular/core';
 import {Header} from './layout/header/header';
 import {Sidebar} from './layout/sidebar/sidebar';
 import {RouterOutlet} from '@angular/router';
+import {Notification} from './shared/ui/notification/notification';
 
 @Component({
     selector: 'app-root',
@@ -9,7 +10,8 @@ import {RouterOutlet} from '@angular/router';
     imports: [
         Header,
         Sidebar,
-        RouterOutlet
+        RouterOutlet,
+        Notification,
     ],
     styleUrl: './app.scss'
 })

@@ -5,6 +5,7 @@ import {finalize} from 'rxjs';
 import {TextField} from '../../shared/ui/text-field/text-field';
 import {TextFieldMode} from '../../shared/ui/text-field/text-field-mode';
 import {Button} from '../../shared/ui/button/button';
+import {NotificationService} from '../../service/notification.service';
 
 @Component({
     selector: 'app-new-task',
@@ -17,13 +18,21 @@ import {Button} from '../../shared/ui/button/button';
 })
 export class NewTask {
     private readonly taskService = inject(TaskService);
+    private readonly notificationService = inject(NotificationService);
 
     protected readonly draftTitle = signal('');
     protected readonly draftDescription = signal('');
     protected readonly isCreatingTask = signal(false);
     protected readonly statusMessage = signal('');
 
+    protected readonly TextFieldMode = TextFieldMode;
+
     createTask(title: string, description: string) {
+        if (title.trim() === '') {
+            this.notificationService.warning('Заполните обязательные поля')
+            return;
+        }
+
         this.isCreatingTask.set(true);
         this.statusMessage.set('');
 
@@ -50,6 +59,4 @@ export class NewTask {
                 error: () => this.statusMessage.set('Не удалось создать задачу')
             });
     }
-
-    protected readonly TextFieldMode = TextFieldMode;
 }

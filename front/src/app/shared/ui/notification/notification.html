@@ -1,0 +1,12 @@
+@if (notificationService.message() != null) {
+    <div class="notification">
+        <span>{{ notificationService.message() }}</span>
+
+        <button
+            app-button
+            type="button"
+            (click)="notificationService.dismiss()">
+            ×
+        </button>
+    </div>
+}
